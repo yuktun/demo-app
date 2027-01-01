@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="auto" data-size="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f2">
+  <meta name="description" content="跟著 back number 的《水平線》和《ヒロイン》精讀日語歌詞。逐句對照假名、繁體中文翻譯、詞彙變化及文法例句。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src-attr 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>日語歌詞精讀 · Japanese Song Reading</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="focus-reader" id="top">
+  <a class="skip" href="#lyrics">跳至歌詞</a>
+  <header class="reader-header">
+    <div class="reader-header-row">
+      <a href="#top" class="brand" aria-label="日語歌詞精讀，回到頁首">
+        <img src="./icon.svg" alt="" width="34" height="34">
+        <span>日語歌詞精讀</span>
+      </a>
+      <label class="song-picker">
+        <span class="sr-only">選擇歌曲</span>
+        <select id="song" lang="ja"></select>
+        <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+      </label>
+      <div class="reader-header-actions">
+        <button id="toggle-study" type="button" aria-expanded="true" aria-controls="companion">
+          <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12.5 3v14"/></svg>
+          <span>隱藏詳解</span>
+        </button>
+        <details class="reader-display" id="settings">
+          <summary aria-label="閱讀設定" title="閱讀設定">Aa</summary>
+          <div class="settings-panel">
+            <div class="size-settings" role="group" aria-label="正文字級">
+              <span>正文字級</span>
+              <button type="button" id="smaller" aria-label="縮小正文字級">A−</button>
+              <output id="size-label">標準</output>
+              <button type="button" id="larger" aria-label="放大正文字級">A＋</button>
+            </div>
+            <label class="theme-settings">主題
+              <select id="theme">
+                <option value="auto">跟隨系統</option>
+                <option value="light">淺色</option>
+                <option value="dark">深色</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main class="reader-workspace">
+    <article id="reading-stage" aria-labelledby="song-title">
+      <header class="reader-article-heading">
+        <h1 lang="ja" id="song-title"></h1>
+        <p id="artist" lang="en"></p>
+      </header>
+      <div class="reader-aids" role="group" aria-label="閱讀輔助">
+        <button type="button" id="kana" aria-pressed="true">平假名</button>
+        <button type="button" id="translations" aria-pressed="false">全文翻譯</button>
+        <button type="button" id="marks" aria-pressed="false">文法標記</button>
+      </div>
+      <div class="reader-warmup">
+        <p><strong>讀前想想</strong><span id="question"></span></p>
+        <button id="question-link" type="button"></button>
+      </div>
+      <div class="lyrics-heading">
+        <h2>歌詞<span id="count"></span></h2>
+        <span>點選歌詞查看詳解</span>
+      </div>
+      <div id="lyrics" tabindex="-1"></div>
+      <footer>
+        <a href="#top">回到頁首</a>
+        <a id="next-song"></a>
+      </footer>
+    </article>
+
+    <aside id="companion" aria-label="歌詞詳解">
+      <section id="study" aria-labelledby="study-title">
+        <header class="study-header">
+          <h2 id="study-title">逐句詳解</h2>
+          <span id="position" aria-live="polite" aria-atomic="true"></span>
+          <button id="previous" type="button" aria-label="上一句" title="上一句">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m12.5 4-6 6 6 6"/></svg>
+          </button>
+          <button id="next" type="button" aria-label="下一句" title="下一句">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m7.5 4 6 6-6 6"/></svg>
+          </button>
+          <button id="close" type="button" aria-label="關閉詳解" autofocus>
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg>
+          </button>
+        </header>
+        <div id="study-body" tabindex="0" role="region" aria-label="本句學習內容">
+          <div class="excerpt">
+            <p id="excerpt" class="japanese" lang="ja"></p>
+            <button type="button" class="peek" id="peek-line" aria-label="本句中文翻譯" aria-controls="excerpt-zh" aria-pressed="false">譯</button>
+            <p class="translation" id="excerpt-zh" hidden></p>
+          </div>
+          <section class="analysis">
+            <h3>文法與語氣</h3>
+            <p id="syntax"></p>
+            <p id="note"></p>
+          </section>
+          <section>
+            <h3>詞彙與變化</h3>
+            <dl id="words"></dl>
+          </section>
+          <section>
+            <h3>易混比較</h3>
+            <p id="contrast"></p>
+          </section>
+          <section class="example">
+            <h3>延伸例句</h3>
+            <div class="example-inner">
+              <p id="example-jp" class="japanese" lang="ja"></p>
+              <button type="button" class="peek" id="peek-example" aria-label="例句中文翻譯" aria-controls="example-zh" aria-pressed="false">譯</button>
+              <p class="translation" id="example-zh" hidden></p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </aside>
+  </main>
+  <dialog id="study-sheet" aria-labelledby="study-title"></dialog>
+  <noscript>請開啟 JavaScript 以閱讀歌詞及逐句詳解。</noscript>
+</body>
+</html>

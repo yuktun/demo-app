@@ -10,6 +10,7 @@ A showcase repository containing various standalone demo applications and intera
 | **Void Striker** 🚀 | [`space-shooter/`](./space-shooter/) | Retro-futuristic arcade space shooting game (HTML5 Canvas + Procedural Web Audio) | Desktop & Mobile (iOS Safari / PWA) |
 | **安東尼大冒險** ⚔️ | [`anthony-adventure/`](./anthony-adventure/) | Pokémon-style mobile web RPG (Monster collection, exploration & turn-based combat) | Mobile (Android Chrome / iOS) & Desktop |
 | **聽頁 · 中文朗讀** 📖 | [`dist/`](./dist/) | Dependency-free, mobile-first Chinese text reader with speech synthesis | Desktop & Mobile |
+| **[Japanese Song Reading · 日語歌詞精讀](https://yuktun.github.io/demo-app/dist/japanese-song-reading/)** | [`dist/japanese-song-reading/`](./dist/japanese-song-reading/) | Read back number’s [水平線](https://yuktun.github.io/demo-app/dist/japanese-song-reading/?song=suiheisen) and [ヒロイン](https://yuktun.github.io/demo-app/dist/japanese-song-reading/?song=heroine) with furigana, Traditional Chinese translations and line-by-line study notes. | Desktop & Mobile |
 
 ---
 
